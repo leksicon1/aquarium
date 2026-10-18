@@ -2,9 +2,21 @@
 
 | Version | Date | File | SHA-256 |
 |---|---|---|---|
+| 7.50.0 | 2026-10-18 | [UltraAquarium-7.50.0.msi](download/UltraAquarium-7.50.0.msi) | `1025d5b65dffd88925ca4a322086fa22b93fee22a9e7b2ad044601234461cdda` |
 | 7.25.1 | 2026-10-15 | [UltraAquarium-7.25.1.msi](download/UltraAquarium-7.25.1.msi) | `6b731ce31d90ec45407a492ebd4b67436d849f8e0a97eda075480295504d28fe` |
 | 7.25.0 | 2026-10-10 | [UltraAquarium-7.25.0.msi](download/UltraAquarium-7.25.0.msi) | `b8284f7ebb6ae8ff83c372b67ab63fe6b56019d65194750e991e2957cb739604` |
 | 7.0.3 | 2026-10-01 | [UltraAquarium-7.0.3.msi](download/UltraAquarium-7.0.3.msi) | `8f62d4452340a0f47429d8888d1acd4ea70e79cd2121fba9acd1cd0495e2d9cb` |
+
+## 7.50.0
+
+1. The Glass Tank: a new scene with the reef inside a big glass aquarium in a grand hall. Velvet ropes on brass posts, a carpet walkway, kiosks and a wall lightbox with real fish photos, pendant spotlights, an exit-lit hall with stairs and windows. Four places to stand (press C): the whole tank, up close, the corner, and low by the sand.
+2. Real 3D (head tracking): the webcam finds your head and the view shifts with it, like looking through a window. On by default; switch it off in Settings.
+3. Fish at their real sizes in the tank, with a resident shark on slow laps.
+4. Light through the water: the overhead lights show only as a soft, rippling blur from under the surface; caustics on the sand and the hall floor.
+5. The diver's helmet now appears at every quality level and in both scenes.
+6. Gentle camera movement on by default at 35%.
+7. A simpler first Settings page with a shortcuts list and Reset to defaults; the D key cycles time, time and date, and the frosted-glass versions of both.
+8. New defaults: the Glass Tank, the close view, daytime, quality 1.
 
 ## 7.25.1
 

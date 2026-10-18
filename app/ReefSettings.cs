@@ -19,7 +19,7 @@ public sealed class ReefSettings
 	public int Version { get; set; } = 2;
 
 
-	public float FishDensity { get; set; } = 0.2f;
+	public float FishDensity { get; set; } = 0.12f;
 
 
 	public float SwimSpeed { get; set; } = 1f;
@@ -48,13 +48,29 @@ public sealed class ReefSettings
 
 	public bool SurfaceVisible { get; set; } = true;
 
+	/// <summary>The open sea, or a glass tank in a lobby.</summary>
+	public SceneMode Scene { get; set; } = SceneMode.Tank;
+
+	/// <summary>Tank mode: which view of the tank (the C key steps through them while watching).</summary>
+	public TankView TankCamera { get; set; } = TankView.Close;
+
+	/// <summary>Head tracking: a webcam follows the viewer's face and the picture shifts with their head, so the
+	/// screen behaves like a window into the water. Off unless the user turns it on.</summary>
+	public bool HeadTracking { get; set; } = true;
+
+	/// <summary>Head tracking: which camera (its Windows device id; empty = the first one found).</summary>
+	public string HeadCamera { get; set; } = "";
+
+	/// <summary>Head tracking: how strongly the picture follows the head (0.2 subtle .. 1.5 strong).</summary>
+	public float HeadStrength { get; set; } = 0.8f;
+
 
 	public int ReefSeed { get; set; }
 
 	public Dictionary<string, bool> Species { get; set; } = new Dictionary<string, bool>();
 
 
-	public TimeMode Time { get; set; }
+	public TimeMode Time { get; set; } = TimeMode.AlwaysDay;
 
 	public EventFrequency Events { get; set; } = EventFrequency.Normal;
 
@@ -111,7 +127,7 @@ public sealed class ReefSettings
 	public float AdaptiveMin { get; set; } = 0.7f;
 
 	/// <summary>How much coral grows on the reef (1 = normal). Independent of the quality level.</summary>
-	public float CoralDensity { get; set; } = 1f;
+	public float CoralDensity { get; set; } = 0.5f;
 
 	/// <summary>Shadow map size: -1 = follow quality level, 0 = off, else 512..4096.</summary>
 	public int ShadowResolution { get; set; } = -1;
@@ -134,9 +150,9 @@ public sealed class ReefSettings
 	/// <summary>Fixed view, or a camera that follows the octopus or a fish, tours the reef, or mixes them.</summary>
 	public CameraMode Camera { get; set; }
 
-	public bool CameraDrift { get; set; }
+	public bool CameraDrift { get; set; } = true;
 
-	public float CameraDriftAmount { get; set; } = 0.5f;
+	public float CameraDriftAmount { get; set; } = 0.35f;
 
 	/// <summary>On-screen frame rate and GPU statistics.</summary>
 	public bool ShowStats { get; set; }
@@ -269,8 +285,9 @@ public sealed class ReefSettings
 		RenderScale = 1f;
 		AdaptiveResolution = true;
 		AdaptiveMin = MathF.Round((0.7f + 0.3f * t) * 100f) / 100f;
-		FishDensity = MathF.Round((0.2f + 1.3f * t) * 100f) / 100f;
-		CoralDensity = MathF.Round((1.0f + 0.6f * t) * 100f) / 100f;
+		// level 1 is a quiet reef for very old hardware: a few fish, light coral; both grow from there
+		FishDensity = MathF.Round((0.12f + 1.38f * MathF.Pow(t, 1.15f)) * 100f) / 100f;
+		CoralDensity = MathF.Round((0.5f + 1.1f * t) * 100f) / 100f;
 	}
 
 	public string ToJson()
@@ -280,7 +297,7 @@ public sealed class ReefSettings
 
 	public void Sanitize()
 	{
-		FishDensity = Math.Clamp(FishDensity, 0.2f, 3f);
+		FishDensity = Math.Clamp(FishDensity, 0.1f, 3f);
 		SwimSpeed = Math.Clamp(SwimSpeed, 0.4f, 1.8f);
 		Brightness = Math.Clamp(Brightness, 0.5f, 1.6f);
 		WaterClarity = 1.6f;   // always crystal clear (the slider was removed in 6.2)
@@ -309,6 +326,10 @@ public sealed class ReefSettings
 		if (!Enum.IsDefined(SandDust)) SandDust = EffectQuality.Preset;
 		if (!Enum.IsDefined(SandPuffs)) SandPuffs = EffectQuality.Preset;
 		if (!Enum.IsDefined(Camera)) Camera = CameraMode.Fixed;
+		if (!Enum.IsDefined(Scene)) Scene = SceneMode.Tank;
+		if (!Enum.IsDefined(TankCamera)) TankCamera = TankView.Close;
+		HeadStrength = Math.Clamp(HeadStrength, 0.2f, 1.5f);
+		HeadCamera ??= "";
 		BezelPixels = Math.Clamp(BezelPixels, 0, 400);
 		CurveDegrees = Math.Clamp(CurveDegrees, 0f, 60f);
 		WideView = Math.Clamp(WideView, 0f, 1f);

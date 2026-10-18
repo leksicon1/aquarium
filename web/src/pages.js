@@ -16,18 +16,18 @@ export function page(rel) {
   const prev = (rel && rel.previous) || [];
   const media = `<img class="media" src="/hero.jpg" loading="lazy" alt="A coral reef full of fish, shown running across three monitors">`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ultra Aquarium: the free 3D aquarium screensaver for Windows</title>
-<meta name="description" content="A free 3D aquarium screensaver and live wallpaper for Windows. One living reef across all your monitors, now with Octopus Boy.">
+<title>Ultra Aquarium 7.50: the Glass Tank and Real 3D, a free aquarium screensaver for Windows</title>
+<meta name="description" content="A free 3D aquarium screensaver and live wallpaper for Windows. New in 7.50: the Glass Tank, a huge aquarium in a grand hall, and Real 3D, where your webcam follows your head so the screen becomes a window. Or try it in your browser.">
 <link rel="canonical" href="https://aquarium.technology83.com/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://aquarium.technology83.com/">
-<meta property="og:title" content="Ultra Aquarium: one aquarium across all your screens">
-<meta property="og:description" content="A free 3D aquarium screensaver and live wallpaper for Windows that treats two, three or four monitors as one tank.">
-<meta property="og:image" content="https://aquarium.technology83.com/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:title" content="Ultra Aquarium 7.50: the Glass Tank, in Real 3D">
+<meta property="og:description" content="A free aquarium screensaver for Windows. Your webcam follows your head, so the screen becomes a window into the tank. Try it in your browser at 3d.technology83.com.">
+<meta property="og:image" content="https://aquarium.technology83.com/og.jpg?v=750"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ultra Aquarium","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","description":"A free 3D aquarium screensaver and live wallpaper for Windows that runs as one tank across multiple monitors.","url":"https://aquarium.technology83.com/","image":"https://aquarium.technology83.com/og.jpg","softwareVersion":"${v}","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Technology 83 Systems Ltd."}}</script>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Michroma&family=Bangers&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Michroma&family=Bangers&family=Monoton&family=VT323&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--abyss:#050b18;--deep:#0a1830;--line:#16305a;--electric:#1fa3ff;--ice:#d9ecff;--mute:#8aa6c8;--koi:#ff8a2a}
 *{box-sizing:border-box}
@@ -171,18 +171,169 @@ footer{color:var(--mute);font-size:13.5px;padding:34px 0 40px}
 .wide{margin-top:8px}.wide img{width:100%;height:auto;display:block;border-radius:6px}
 .older{border-top:1px solid var(--line);padding:34px 0 10px;color:#a9c2e0;font-size:15.5px}
 .older p{margin:0 0 10px;max-width:46em}
+/* ---- 7.50: the announcement bar and the second way in ---- */
+.ann{position:relative;z-index:3;display:block;text-align:center;padding:9px 16px;background:linear-gradient(90deg,#ff2e88,#a21cff 50%,#19c8ff);color:#fff;font:600 14.5px/1.35 Manrope,sans-serif;text-decoration:none;letter-spacing:.01em}
+.ann b{font:20px/1 VT323,monospace;letter-spacing:.06em;background:#0b0420;padding:1px 8px;margin-right:8px;border-radius:3px;color:#ffe36e;vertical-align:-1px}
+.ann:hover{filter:brightness(1.08)}
+.btn2{display:inline-block;font-weight:700;font-size:18px;text-decoration:none;padding:13px 24px;border-radius:8px;color:#dff9ff;border:2px solid #19e6ff;background:rgba(25,230,255,.08);box-shadow:0 0 18px rgba(25,230,255,.35),inset 0 0 12px rgba(25,230,255,.15)}
+.btn2:hover{background:rgba(25,230,255,.18)}
+.btn2 span{font:22px/1 VT323,monospace;margin-right:6px;color:#19e6ff}
+/* ---- Real 3D: an 80s synthwave splash ---- */
+.r3d{position:relative;margin:54px calc(50% - 50vw) 0;padding:74px 0 64px;overflow:hidden;isolation:isolate;color:#f3e9ff;
+background:linear-gradient(180deg,#07021a 0%,#16063a 38%,#3a0b5c 58%,#12041f 74%,#07021a 100%)}
+.r3d .sun{position:absolute;left:50%;top:210px;width:min(620px,92vw);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;z-index:-3;opacity:.5;
+background:linear-gradient(180deg,#ffe36e 0%,#ff9a3c 30%,#ff2e88 62%,#a21cff 100%);
+-webkit-mask:linear-gradient(#000 0 46%,transparent 46%),repeating-linear-gradient(180deg,#000 0 16px,transparent 16px 24px);-webkit-mask-composite:source-over;
+mask:linear-gradient(#000 0 46%,transparent 46%),repeating-linear-gradient(180deg,#000 0 16px,transparent 16px 24px)}
+.r3d .floor{position:absolute;left:-60%;right:-60%;top:58%;height:70%;z-index:-2;transform:perspective(380px) rotateX(72deg);transform-origin:50% 0;
+background-image:linear-gradient(rgba(255,60,210,.75) 2px,transparent 2px),linear-gradient(90deg,rgba(255,60,210,.75) 2px,transparent 2px);background-size:70px 70px;
+-webkit-mask:linear-gradient(transparent,#000 30%);mask:linear-gradient(transparent,#000 30%);animation:r3dgrid 1.6s linear infinite}
+.r3d .hz{position:absolute;left:0;right:0;top:58%;height:2px;z-index:-2;background:#ff7be3;box-shadow:0 0 22px 6px rgba(255,46,200,.55)}
+@keyframes r3dgrid{to{background-position:0 70px}}
+.r3d::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px)}
+.r3d .kick{font:26px/1 VT323,monospace;letter-spacing:.12em;color:#ffe36e;margin:0 0 10px;text-shadow:0 0 12px rgba(255,227,110,.6)}
+.r3d .kick i{font-style:normal;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.r3d h2{font:clamp(66px,13vw,168px)/.92 Monoton,Impact,sans-serif;margin:0 0 6px;color:#fff;letter-spacing:.02em;
+text-shadow:-5px 0 0 rgba(255,42,85,.9),5px 0 0 rgba(25,230,255,.9),0 0 34px rgba(255,46,200,.75)}
+.r3d .tag{font:700 clamp(19px,2.4vw,27px)/1.3 Manrope,sans-serif;margin:0 0 34px;max-width:30em;color:#fff;text-shadow:0 2px 16px rgba(10,0,30,.9)}
+.r3d .tag em{font-style:normal;background:linear-gradient(90deg,#19e6ff,#ff7be3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.r3d .row{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:44px;align-items:center}
+.crt{position:relative;border-radius:20px;padding:12px;background:linear-gradient(145deg,#2a1146,#0c0418);border:2px solid #ff4fd8;box-shadow:0 0 0 2px #19e6ff inset,0 0 40px rgba(255,46,200,.55),0 0 90px rgba(25,230,255,.25);max-width:460px;justify-self:center;width:100%}
+.crt video{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#0b0420}
+.crt .rec{position:absolute;top:24px;left:26px;font:22px/1 VT323,monospace;color:#fff;text-shadow:0 0 6px #000;letter-spacing:.08em}
+.crt .rec::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:#ff2a55;margin-right:7px;box-shadow:0 0 10px #ff2a55;animation:blink 1.2s steps(1) infinite}
+.crt .lbl{position:absolute;bottom:22px;right:24px;font:20px/1 VT323,monospace;color:#ffe36e;text-shadow:0 0 8px #000}
+.steps{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:62px 1fr;gap:16px;align-items:start;background:rgba(12,4,30,.72);border:1px solid rgba(255,79,216,.45);border-radius:12px;padding:16px 18px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.steps .n{font:46px/.9 Monoton,Impact,sans-serif;color:#19e6ff;text-shadow:0 0 14px rgba(25,230,255,.7)}
+.steps h3{margin:0 0 3px;font:27px/1 VT323,monospace;letter-spacing:.06em;color:#ffe36e}
+.steps p{margin:0;color:#e2d4f5;font-size:16px}
+.r3d .go{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
+.r3d .yt{color:#ff9fe9;font-weight:700;text-decoration:none;border-bottom:1px dashed #ff9fe9}
+.tapes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:52px 0 0}
+.tape{margin:0;background:#0d0420;border:2px solid #3b1663;border-radius:12px;padding:8px 8px 0;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.tape video{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:7px;background:#160733}
+.tape figcaption{font:22px/1.1 VT323,monospace;letter-spacing:.05em;color:#ffe36e;padding:10px 6px 12px;display:flex;justify-content:space-between;gap:10px}
+.tape figcaption span{color:#c7a8ff}
+.r3d .fine{margin:34px 0 0;color:#cdb8ea;font-size:14.5px;max-width:52em}
+@media (max-width:860px){.r3d .row{grid-template-columns:1fr}.tapes{grid-template-columns:1fr 1fr}.tapes .tape:last-child{grid-column:1/-1}.tapes .tape:last-child video{aspect-ratio:4/3}}
+@media (max-width:520px){.r3d{padding:54px 0 46px}.tapes{grid-template-columns:1fr}.tapes .tape video,.tapes .tape:last-child video{aspect-ratio:4/3}.steps li{grid-template-columns:44px 1fr;padding:14px}.steps .n{font-size:34px}}
+@media (prefers-reduced-motion:reduce){.r3d .floor,.r3d .kick i,.crt .rec::before{animation:none}}
+/* ---- the web version ---- */
+.webv{position:relative;margin:0 calc(50% - 50vw);padding:0 0 70px;background:linear-gradient(180deg,#07021a,var(--abyss) 85%)}
+.webv .card{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0;border-radius:18px;overflow:hidden;border:2px solid #19e6ff;box-shadow:0 0 0 1px #0b0420,0 0 50px rgba(25,230,255,.28),0 30px 80px rgba(0,0,0,.6);background:#081226}
+.webv .shot{position:relative;display:block;min-height:280px;background:#020611}
+.webv .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.webv .shot:hover img{transform:scale(1.03)}
+.webv .bar{position:absolute;left:14px;right:14px;top:14px;display:flex;align-items:center;gap:8px;background:rgba(6,12,26,.82);border:1px solid #23406a;border-radius:9px;padding:7px 12px;font:600 14px/1 Manrope,sans-serif;color:#cfe6ff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.webv .bar i{width:9px;height:9px;border-radius:50%;background:#ff5f57;box-shadow:14px 0 #febc2e,28px 0 #28c840;margin-right:34px}
+.webv .txt{padding:34px 34px 32px}
+.webv .kick{font:24px/1 VT323,monospace;letter-spacing:.12em;color:#19e6ff;margin:0 0 8px}
+.webv h2{font-family:Michroma,"Segoe UI",sans-serif;font-weight:400;font-size:clamp(22px,2.8vw,32px);line-height:1.2;margin:0 0 12px;color:#fff}
+.webv p{color:#bcd3ee;margin:0 0 14px}
+.webv .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.webv .chips li{font:600 13.5px Manrope,sans-serif;padding:5px 11px;border-radius:999px;background:#0f2346;border:1px solid #23406a;color:#d9ecff}
+.webv .url{display:block;margin-top:12px;font:20px VT323,monospace;color:#8fdcff;letter-spacing:.04em}
+@media (max-width:860px){.webv .card{grid-template-columns:1fr}.webv .shot{aspect-ratio:16/9;min-height:0}.webv .txt{padding:24px 20px}}
+/* ---- the Glass Tank: brass, velvet and a dark hall ---- */
+.gt{border-top:1px solid #3a2f1c;padding:56px 0 20px;position:relative}
+.gt .kick{font:600 13px/1 Michroma,sans-serif;letter-spacing:.3em;color:#d6b26a;margin:0 0 14px;text-transform:uppercase}
+.gt h2{font:700 clamp(38px,6.4vw,76px)/1 Cinzel,Georgia,serif;letter-spacing:.06em;margin:0 0 14px;background:linear-gradient(180deg,#fff6dc 0%,#e7c77e 45%,#a87a2c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px rgba(214,178,106,.25))}
+.gt .lede{font-size:clamp(17px,1.9vw,20px);color:#e9dcc0;max-width:40em;margin:0 0 28px}
+.gt .frame{position:relative;border:1px solid #d6b26a;padding:10px;border-radius:4px;background:linear-gradient(#17120a,#0b0906);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 6px #0b0906,0 0 0 7px #4d3d20}
+.gt .frame img{display:block;width:100%;height:auto}
+.gt .frame figcaption{position:absolute;left:28px;bottom:26px;font:600 12.5px/1 Michroma,sans-serif;letter-spacing:.18em;color:#f3e2b8;background:rgba(10,8,5,.78);border:1px solid #6b5428;padding:9px 14px;text-transform:uppercase}
+.gt .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 30px;margin:40px 0 40px}
+.gt .cols h3{font:700 17px/1.25 Cinzel,Georgia,serif;letter-spacing:.04em;color:#e7c77e;margin:0 0 6px}
+.gt .cols p{margin:0;color:#c9bda2;font-size:15.5px}
+.gt .four{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gt .four figure{margin:0;position:relative;overflow:hidden;border:1px solid #4d3d20;border-radius:3px}
+.gt .four img{display:block;width:100%;height:auto;transition:transform .7s ease}
+.gt .four figure:hover img{transform:scale(1.04)}
+.gt .four figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;background:linear-gradient(transparent,rgba(8,6,3,.85));font:600 15px Manrope,sans-serif;color:#f3e2b8}
+.gt .tip{margin:22px 0 0;color:#c9bda2;font-size:15.5px}
+.gt .tip kbd,.r3d kbd{font:700 14px Manrope,sans-serif;padding:2px 8px;border-radius:5px;border:1px solid #6b5428;background:#1b150b;color:#f3e2b8}
+@media (max-width:980px){.gt .cols{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.gt .cols,.gt .four{grid-template-columns:1fr}.gt .frame figcaption{left:16px;bottom:16px;font-size:10.5px}}
+.also details{margin:6px 0 0}.also summary{cursor:pointer;color:var(--electric);font-weight:600;margin:0 0 14px}
+body{overflow-x:clip}
 </style></head><body>
+<a class="ann" href="#real-3d"><b>NEW 7.50</b>The Glass Tank and Real 3D are here. Or try it in your browser &rarr;</a>
 <section class="hero">
 <header class="top"><img src="/icon.png" alt=""><div class="name">Ultra Aquarium<small>by Technology 83</small></div></header>
 <video id="bg" muted loop playsinline preload="none" poster="/hero-poster.jpg?v=2" aria-label="Ultra Aquarium running: the reef and Octopus Boy"></video>
 <div class="shade"></div>
 <div class="say"><div class="wrap">
 <h1>The best aquarium screensaver in the world.</h1>
-<div class="get">${rel ? `<a class="btn" href="/download" rel="nofollow">Download for Windows</a><span class="meta">Free. Version ${v}, ${mb} MB. Windows 10 or 11, 64-bit. <a href="#new">What's new</a></span>` : `<span class="meta">The download will be here shortly.</span>`}</div>
+<div class="get">${rel ? `<a class="btn" href="/download" rel="nofollow">Download for Windows</a><a class="btn2" href="https://3d.technology83.com/"><span>&#9658;</span>Try it in your browser</a><span class="meta">Free. Version ${v}, ${mb} MB. Windows 10 or 11, 64-bit. <a href="#new">What's new</a></span>` : `<a class="btn2" href="https://3d.technology83.com/"><span>&#9658;</span>Try it in your browser</a><span class="meta">The download will be here shortly.</span>`}</div>
 </div></div>
 </section>
 <div class="wrap wallwrap"><main>
-<p class="lead">Ultra Aquarium is a living 3D reef for your PC. Use it as your screensaver or as live wallpaper. If you have more than one monitor, it spreads across all of them as one big tank, and the fish swim from one screen to the next. It's free.</p>
+<p class="lead">Ultra Aquarium is a living 3D reef for your PC. Use it as your screensaver or as live wallpaper. If you have more than one monitor, it spreads across all of them as one big tank, and the fish swim from one screen to the next. It's free. And now it has a second scene, the Glass Tank, with Real 3D: your webcam follows your head and the screen turns into a window.</p>
+<section class="r3d" id="real-3d" aria-labelledby="r3d-title">
+<div class="sun" aria-hidden="true"></div><div class="hz" aria-hidden="true"></div><div class="floor" aria-hidden="true"></div>
+<div class="wrap">
+<p class="kick">&#9658; NEW IN VERSION 7.50<i>_</i></p>
+<h2 id="r3d-title">REAL 3D</h2>
+<p class="tag">Your screen becomes a window. <em>Move your head and look into the tank.</em></p>
+<div class="row">
+<div class="crt"><video class="clip" muted loop playsinline preload="none" poster="/3d-reel.jpg" data-src="/3d-reel.mp4" aria-label="Filmed on a phone: as the camera moves, the view into the glass tank shifts like looking through a real window"></video><span class="rec">LIVE</span><span class="lbl">filmed on a phone, no effects</span></div>
+<div>
+<ol class="steps">
+<li><span class="n">1</span><div><h3>TURN IT ON</h3><p>It's on from the start in 7.50. In Settings it's the switch called <b>Real 3D: look into the tank as you move</b>.</p></div></li>
+<li><span class="n">2</span><div><h3>IT FOLLOWS YOUR HEAD</h3><p>Your webcam keeps track of where your head is. It all happens on your PC, and nothing is recorded.</p></div></li>
+<li><span class="n">3</span><div><h3>LOOK AROUND</h3><p>Lean left and you see round the right side of the rock. Stand up and you look down into the water. Get close and the tank feels like it goes back behind your screen.</p></div></li>
+</ol>
+<div class="go"><a class="btn" href="/download" rel="nofollow">Get it for Windows</a><a class="btn2" href="https://3d.technology83.com/"><span>&#9658;</span>Try it in your browser</a></div>
+<p style="margin:16px 0 0"><a class="yt" href="https://www.youtube.com/shorts/XpkFRbUtCWc" target="_blank" rel="noopener">Watch the whole clip on YouTube &rarr;</a></p>
+</div>
+</div>
+<div class="tapes">
+<figure class="tape"><video class="clip" muted loop playsinline preload="none" poster="/3d-walk.jpg" data-src="/3d-walk.mp4" aria-label="Moving from side to side in front of the laptop, the tank's glass corners swing into view"></video><figcaption>STEP TO THE SIDE <span>&#9654; 01</span></figcaption></figure>
+<figure class="tape"><video class="clip" muted loop playsinline preload="none" poster="/3d-lean.jpg" data-src="/3d-lean.mp4" aria-label="Leaning right up to the screen, looking down past the rocks to the sand"></video><figcaption>LEAN IN CLOSE <span>&#9654; 02</span></figcaption></figure>
+<figure class="tape"><video class="clip" muted loop playsinline preload="none" poster="/3d-hall.jpg" data-src="/3d-hall.mp4" aria-label="Looking at the whole glass tank in its hall while moving around"></video><figcaption>WALK THE HALL <span>&#9654; 03</span></figcaption></figure>
+</div>
+<p class="fine">These clips were filmed with a phone pointed at a laptop. The phone stands in for your eyes. On your own PC the webcam does the same job, so the picture moves with you. It works best with one person sitting in front of the screen. If you don't have a webcam, or don't want it, switch Real 3D off in Settings and everything else works as normal.</p>
+</div>
+</section>
+
+<section class="webv" id="web" aria-labelledby="web-title">
+<div class="wrap">
+<div class="card">
+<a class="shot" href="https://3d.technology83.com/" aria-label="Open the web version of Ultra Aquarium"><img src="/web-version.jpg" loading="lazy" width="1280" height="720" alt="The web version of Ultra Aquarium: a long glass tank of fish and coral in a hall, running in a browser"><span class="bar"><i></i>3d.technology83.com</span></a>
+<div class="txt">
+<p class="kick">NEW &middot; NO INSTALL</p>
+<h2 id="web-title">Ultra Aquarium in your browser</h2>
+<p>Not on Windows, or just want a quick look? Open the web version on a Mac, a Chromebook, a phone or a tablet. It has its own living tank, and the head-tracked 3D view works there too, using your device's camera.</p>
+<ul class="chips"><li>Free</li><li>Phones &amp; tablets</li><li>Mac &amp; Chromebook</li><li>Real 3D with your camera</li><li>Full screen</li></ul>
+<a class="btn2" href="https://3d.technology83.com/"><span>&#9658;</span>Open the web version</a>
+<span class="url">&gt; 3d.technology83.com</span>
+</div>
+</div>
+</div>
+</section>
+
+<section class="gt" id="glass-tank" aria-labelledby="gt-title">
+<p class="kick">New in 7.50 &middot; a whole new scene</p>
+<h2 id="gt-title">The Glass Tank</h2>
+<p class="lede">Swap the open sea for a huge public-aquarium tank in a dark, grand hall. Velvet ropes on brass posts, a carpet that leads you round, and plaques by the glass with real photos of the fish inside. Pendant lights hang over the water, and the tank glows in the dim hall the way the big ones do.</p>
+<figure class="frame" style="margin:0"><img src="/gt-whole.jpg" width="1600" height="900" loading="lazy" alt="The Glass Tank: a wide aquarium full of coral and fish, standing in a dim hall behind red velvet ropes and two species plaques"><figcaption>Gallery one &middot; the reef tank</figcaption></figure>
+<div class="cols">
+<div><h3>Fish at their real size</h3><p>In the tank, every fish is the size it really grows to, so the little ones look little and the big ones look big.</p></div>
+<div><h3>A resident shark</h3><p>A shark lives in the tank and makes slow laps round the reef, close past the glass.</p></div>
+<div><h3>Light through the water</h3><p>Ripples on the surface, rippling light across the sand and the hall floor, and the lights overhead only a soft blur from under the water.</p></div>
+<div><h3>Four places to stand</h3><p>Press <kbd>C</kbd> to go from the whole tank to up close, round the corner, or down low by the sand.</p></div>
+</div>
+<div class="four">
+<figure><img src="/gt-close.jpg" width="960" height="540" loading="lazy" alt="Up close at the glass: coral, a stingray and fish over the sand"><figcaption>Up close at the glass</figcaption></figure>
+<figure><img src="/gt-corner.jpg" width="960" height="540" loading="lazy" alt="The tank seen from its corner, both panes of glass meeting"><figcaption>Round the corner</figcaption></figure>
+<figure><img src="/gt-plaque.jpg" width="960" height="540" loading="lazy" alt="A brass-framed plaque about the clown anemonefish beside the velvet rope"><figcaption>Plaques with real photos</figcaption></figure>
+<figure><img src="/gt-hall.jpg" width="960" height="540" loading="lazy" alt="The whole hall: the tank, the ropes, the stairs and the hanging lights"><figcaption>The hall</figcaption></figure>
+</div>
+<p class="tip">Pick <b>Glass tank</b> on the first page of Settings. It's the new default, and the open sea is still one click away.</p>
+</section>
+
 
 <section class="multi" aria-labelledby="multi-title">
 <div class="desk" role="img" aria-label="Ultra Aquarium running across three monitors on a desk">
@@ -204,8 +355,8 @@ footer{color:var(--mute);font-size:13.5px;padding:34px 0 40px}
 </section>
 
 <section class="ob" id="octopus-boy" aria-labelledby="ob-title">
-<div class="burst"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon fill="#ffe93a" stroke="#000" stroke-width="3" points="50,2 58,24 80,10 73,34 98,34 78,50 98,66 73,66 80,90 58,76 50,98 42,76 20,90 27,66 2,66 22,50 2,34 27,34 20,10 42,24"/><text x="50" y="47" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="22" fill="#ff2e88" stroke="#000" stroke-width="1">NEW</text><text x="50" y="66" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="13" fill="#000">IN 7.25!</text></svg></div>
-<p class="kicker">New in 7.25&hellip;</p>
+<div class="burst"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon fill="#ffe93a" stroke="#000" stroke-width="3" points="50,2 58,24 80,10 73,34 98,34 78,50 98,66 73,66 80,90 58,76 50,98 42,76 20,90 27,66 2,66 22,50 2,34 27,34 20,10 42,24"/><text x="50" y="47" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="22" fill="#ff2e88" stroke="#000" stroke-width="1">FAN</text><text x="50" y="66" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="13" fill="#000">FAVOURITE!</text></svg></div>
+<p class="kicker">Still the star of the open sea&hellip;</p>
 <h2 id="ob-title">Octopus Boy!</h2>
 <p class="story">Meet the newest resident. He lives in a cave under the big rock and pretty much does his own thing. He crawls around on all eight arms, changes colour to blend in with the sand or the rock, and if something spooks him, he's gone in a flash. He comes out more at night.</p>
 <div class="panels">
@@ -219,32 +370,39 @@ footer{color:var(--mute);font-size:13.5px;padding:34px 0 40px}
 </section>
 
 <section class="also" id="new">
-<h2>New in 7.25.1</h2>
+<h2>New in 7.50</h2>
 <ul>
-<li>Better fish models: fins look like fins now.</li>
-<li>Extra decorations in the tank, like an old diver's helmet half buried in the sand.</li>
-<li>Lots of general fixes.</li>
+<li><b>The Glass Tank.</b> A whole new scene: a huge aquarium in a grand hall, with velvet ropes, brass posts, plaques with real fish photos, and pendant lights over the water. It's the new default.</li>
+<li><b>Real 3D.</b> Your webcam follows your head and the view moves with you, like looking through a window. On from the start, and it all stays on your PC.</li>
+<li><b>Real-size fish</b> in the tank, and a resident shark that does slow laps round the reef.</li>
+<li><b>A gentle drifting camera</b>, on from the start at a calm 35%. Change it or switch it off in Settings.</li>
+<li><b>A simpler first page in Settings</b>: pick a scene, pick a quality, launch. It lists the keyboard shortcuts and has a Reset to defaults link.</li>
+<li><b>The clock key (D)</b> now goes through time, time and date, and both again on frosted glass.</li>
+<li><b>The web version</b> at <a href="https://3d.technology83.com/">3d.technology83.com</a>, for Macs, Chromebooks, phones and tablets.</li>
+<li>Lots of smaller fixes, and it runs smoothly at quality 1.</li>
 </ul>
-</section>
-
-<section class="also" id="new-725">
-<h2>Also new in 7.25</h2>
+<details><summary>Earlier: what came in 7.25</summary>
 <ul>
-<li>Every fish now has real eyes that look around, and a mouth that opens and closes.</li>
-<li>Little front fins that flutter, like real fish.</li>
+<li>Octopus Boy, who lives in a cave under the big rock.</li>
+<li>Better fish models with real eyes that look around, mouths that open and close, and fluttering front fins.</li>
+<li>An old diver's helmet half buried in the sand.</li>
 <li>A blue-spotted stingray, starfish, and feather duster worms that duck in when a fish gets close.</li>
-<li>The sea turtle and the manta ray were rebuilt from scratch.</li>
-<li>A cleaning station where small wrasse pick over the bigger fish.</li>
+<li>The sea turtle and the manta ray rebuilt from scratch, and a cleaning station where small wrasse pick over the bigger fish.</li>
 <li>New cameras: follow the octopus, follow a fish, or take a slow tour of the reef.</li>
-<li>A much simpler settings window. Your changes save on their own.</li>
-<li>Runs smoother on laptops.</li>
 </ul>
+</details>
 </section>
 
 <section class="gal" id="pictures">
 <h2>Screenshots</h2>
 <p>All taken straight from the app. Click any of them to see it full size.</p>
 <div class="grid" id="shots">
+<a href="/gallery/tank-whole.jpg" target="_blank" rel="noopener"><img src="/gallery/tank-whole-t.jpg" loading="lazy" width="480" height="270" alt="The Glass Tank in its hall"></a>
+<a href="/gallery/tank-close.jpg" target="_blank" rel="noopener"><img src="/gallery/tank-close-t.jpg" loading="lazy" width="480" height="270" alt="The Glass Tank up close"></a>
+<a href="/gallery/tank-corner.jpg" target="_blank" rel="noopener"><img src="/gallery/tank-corner-t.jpg" loading="lazy" width="480" height="270" alt="The Glass Tank from the corner"></a>
+<a href="/gallery/tank-plaque.jpg" target="_blank" rel="noopener"><img src="/gallery/tank-plaque-t.jpg" loading="lazy" width="480" height="270" alt="A species plaque by the velvet rope"></a>
+<a href="/gallery/tank-hall.jpg" target="_blank" rel="noopener"><img src="/gallery/tank-hall-t.jpg" loading="lazy" width="480" height="270" alt="The whole hall around the tank"></a>
+<a href="/gallery/tank-close2.jpg" target="_blank" rel="noopener"><img src="/gallery/tank-close2-t.jpg" loading="lazy" width="480" height="270" alt="The diver's helmet and a shark in the Glass Tank"></a>
 <a href="/gallery/diver.jpg" target="_blank" rel="noopener"><img src="/gallery/diver-t.jpg" loading="lazy" width="480" height="270" alt="An old diver's helmet half buried in the sand, bubbling"></a>
 <a href="/gallery/reef.jpg" target="_blank" rel="noopener"><img src="/gallery/reef-t.jpg" loading="lazy" width="480" height="270" alt="The reef at midday"></a>
 <a href="/gallery/octopus.jpg" target="_blank" rel="noopener"><img src="/gallery/octopus-t.jpg" loading="lazy" width="480" height="270" alt="The octopus crossing the sand"></a>
