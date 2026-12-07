@@ -2,7 +2,7 @@
 
 # Ultra Aquarium
 
-One aquarium across all your screens. Ultra Aquarium is a free 3D aquarium for Windows that runs as your screensaver or as live wallpaper, and treats two, three or four monitors as a single tank.
+One aquarium across all your screens. Ultra Aquarium is a 3D aquarium for Windows that runs as your screensaver or as live wallpaper, and treats two, three or four monitors as a single tank.
 
 **New in 7.50: the Glass Tank and Real 3D.** Not on Windows? Try the web version at **[3d.technology83.com](https://3d.technology83.com)**.
 
@@ -10,17 +10,7 @@ One aquarium across all your screens. Ultra Aquarium is a free 3D aquarium for W
 
 ## Download
 
-**[UltraAquarium-7.50.0.msi](download/UltraAquarium-7.50.0.msi)** (16.9 MB, Windows 10 or 11, 64-bit)
-
-The same file is at [aquarium.technology83.com](https://aquarium.technology83.com). Run it and the app opens when it finishes. If Windows asks for the .NET 8 Desktop Runtime, say yes: it is a free Microsoft component that many apps share.
-
-To check your download, compare its SHA-256 with the one in [RELEASES.md](RELEASES.md):
-
-```powershell
-Get-FileHash .\UltraAquarium-7.50.0.msi -Algorithm SHA256
-```
-
-Earlier versions, [7.25.1](download/UltraAquarium-7.25.1.msi), [7.25.0](download/UltraAquarium-7.25.0.msi) and [7.0.3](download/UltraAquarium-7.0.3.msi), are still available. The app tells you when a new version is out but only updates when you click Update. To go back to an older version, uninstall Ultra Aquarium first, then run the older installer; your settings are kept.
+Installers are no longer published here. This repository is kept as source for reference. The app is available on [Steam](https://store.steampowered.com/app/5566810/Fish_Tank_Plus_Aquarium_Live_Wallpaper/) and the [Microsoft Store](https://apps.microsoft.com/detail/9N45CHV9ZR2S).
 
 ## New in 7.50
 
